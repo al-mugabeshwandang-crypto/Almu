@@ -1,0 +1,117 @@
+/* style.css */
+
+:root {
+    --bs-primary: #003366;
+    --bs-success: #28a745;
+    --bs-danger: #dc3545;
+    --bs-gray-600: #6c757d;
+    --bs-body-bg: #f7f9fc;
+    --bs-card-bg: #fff;
+    --bs-light: #eef2f7; /* soft color */
+    --bs-border-radius: 0.75rem; /* 12px */
+    --bs-border-radius-lg: 1.125rem; /* 18px */
+    --bs-card-border-radius: 1.125rem; /* 18px */
+}
+
+/* General Overrides */
+.btn-primary, .bg-primary { background-color: var(--bs-primary) !important; border-color: var(--bs-primary) !important; }
+.text-primary { color: var(--bs-primary) !important; }
+.btn-success, .bg-success { background-color: var(--bs-success) !important; border-color: var(--bs-success) !important; }
+.btn-secondary { background-color: #e7edf5 !important; color: #0d2a4d !important; border-color: #e7edf5 !important; }
+.btn { box-shadow: 0 4px 15px rgba(0, 51, 102, 0.1); border-radius: var(--bs-border-radius); transition: 0.15s; user-select: none; font-weight: 600; }
+.card { border-radius: var(--bs-border-radius-lg); box-shadow: 0 8px 20px rgba(0,0,0,.08); border: none; }
+.pill { padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.pill.blue { background: rgba(0,51,102,.12); color: var(--bs-primary); }
+
+body { background-color: var(--bs-body-bg); font-family: 'Inter', sans-serif; }
+
+/* App Layout */
+.app {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    background: var(--bs-primary);
+    color: #fff;
+    padding: 24px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+.brand .logo {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    color: var(--bs-primary);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    border-radius: 0.75rem;
+}
+.nav-link {
+    padding: 0.75rem 0.875rem;
+    border-radius: 0.75rem;
+    color: #e6eef7;
+    text-decoration: none;
+    margin: 6px 0;
+    font-weight: 600;
+}
+.nav-link.active, .nav-link:hover {
+    background: #0a3d80;
+    color: #fff;
+}
+
+/* Main Content Styling */
+.main {
+    padding: 1.5rem; /* 24px */
+}
+.form-control, .form-select {
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.75rem;
+    border-color: #e0e4e9;
+}
+.form-control-lg {
+    padding: 0.75rem 1rem; /* Added styling for bigger input */
+}
+/* Tab Styles (Para sa Applicant Info at Document Submission) */
+.nav-tabs {
+    border-bottom: 2px solid #e0e4e9;
+    margin-bottom: 1.5rem;
+}
+.nav-tabs .nav-link {
+    color: var(--bs-gray-600);
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    padding: 0.5rem 1rem;
+    margin: 0;
+    font-weight: 700;
+}
+.nav-tabs .nav-link.active {
+    color: var(--bs-primary);
+    background-color: transparent;
+    border-color: var(--bs-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .app {
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        position: relative;
+        height: auto;
+    }
+    .topbar {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+    .topbar input {
+        min-width: 100% !important;
+        margin-bottom: 10px;
+    }
+}
